@@ -1,0 +1,88 @@
+@import "tailwindcss";
+
+/* ---------------------------------------------------------------------
+   Design tokens — "IDE / terminal" theme, grounded in the stack itself:
+   Laravel red as the primary accent, a muted React cyan as the
+   secondary accent, and an amber "prompt" tone for highlights.
+   ------------------------------------------------------------------- */
+@theme {
+  --color-ink: #0a0e14;       /* app background */
+  --color-panel: #10151d;     /* cards / editor body */
+  --color-panel-2: #161c26;   /* tab bars / raised surfaces */
+  --color-border: #232b38;
+  --color-text: #e9eef3;
+  --color-muted: #8a93a3;
+  --color-laravel: #ff2d20;   /* primary accent */
+  --color-laravel-dim: #7a1810;
+  --color-react: #58c4dc;     /* secondary accent */
+  --color-amber: #f4b740;     /* prompt / highlight accent */
+
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-ink);
+    color: var(--color-text);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
+  }
+
+  ::selection {
+    background-color: var(--color-laravel);
+    color: white;
+  }
+
+  /* Visible keyboard focus everywhere — accessibility floor */
+  :focus-visible {
+    outline: 2px solid var(--color-react);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar { width: 10px; }
+  ::-webkit-scrollbar-track { background: var(--color-ink); }
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-panel-2);
+    border-radius: 999px;
+    border: 2px solid var(--color-ink);
+  }
+}
+
+@layer utilities {
+  /* Reusable "faint grid" ambience for section backgrounds */
+  .bg-grid {
+    background-image:
+      linear-gradient(to right, rgba(255,255,255,0.035) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255,255,255,0.035) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+
+  .text-glow {
+    text-shadow: 0 0 24px rgba(88, 196, 220, 0.35);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
